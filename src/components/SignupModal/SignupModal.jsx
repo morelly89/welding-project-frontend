@@ -5,7 +5,7 @@ import { signup } from "../../utils/authApi.js";
 import ModalWithForm from "../ModalWithForm/ModalWithForm";
 import "./SignupModal.css";
 
-function SignupModal({ isOpen, onClose, onLoginClick }) {
+function SignupModal({ isOpen, onClose, onLoginClick, onSignupSuccess }) {
   const { values, handleChange, errors, isValid, resetForm, setIsValid } =
     useFormAndValidation();
   const [signupError, setSignupError] = useState("");
@@ -30,7 +30,7 @@ function SignupModal({ isOpen, onClose, onLoginClick }) {
 
       resetForm();
       setTermsAccepted(false);
-      onClose();
+      onSignupSuccess();
     } catch (error) {
       console.error("Signup failed:", error);
       setSignupError("Unable to create your account. Please try again.");

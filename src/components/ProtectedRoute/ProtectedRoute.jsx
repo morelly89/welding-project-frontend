@@ -6,7 +6,7 @@ function ProtectedRoute({ children, isLoggedIn, isAuthLoading }) {
   }
 
   if (!isLoggedIn) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/" replace state={{ openLogin: true }} />;
   }
 
   return children;

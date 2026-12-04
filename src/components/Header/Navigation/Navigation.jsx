@@ -1,15 +1,11 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { CurrentUserContext } from "../../../contexts/CurrentUserContext";
 import { updateCurrentUser, updateProfileImage } from "../../../utils/authApi";
 import "./Navigation.css";
 
-function Navigation({
-  onLoginClick,
-  currentUser,
-  isLoggedIn,
-  onLogout,
-  onUserUpdate,
-}) {
+function Navigation({ onLoginClick, isLoggedIn, onLogout, onUserUpdate }) {
+  const currentUser = useContext(CurrentUserContext);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [name, setName] = useState(currentUser?.name || "");

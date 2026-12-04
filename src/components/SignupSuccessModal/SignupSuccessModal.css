@@ -1,0 +1,62 @@
+.signup-success-modal__title {
+  color: #ff6b00;
+  font-size: 26px;
+}
+
+.signup-success-modal__icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background-color: #dcfce7;
+  color: #16a34a;
+  border: 2px solid #22c55e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  margin: 20px auto;
+  animation: success-pop 0.4s ease-out;
+}
+.signup-success-modal__button {
+  width: 100%;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+  transition: all 0.25s ease;
+}
+
+.signup-success-modal__button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 25px rgba(22, 163, 74, 0.5);
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+.signup-success-modal__button:active {
+  transform: translateY(0);
+}
+
+.signup-success-modal__button:focus-visible {
+  outline: 2px solid #22c55e;
+  outline-offset: 4px;
+}
+
+@keyframes success-pop {
+  0% {
+    transform: scale(0);
+  }
+
+  70% {
+    transform: scale(1.15);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
