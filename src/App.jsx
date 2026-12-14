@@ -4,8 +4,10 @@ import "./App.css";
 import { CurrentUserContext } from "./contexts/CurrentUserContext";
 import { getCurrentUser } from "./utils/authApi";
 
+import AboutMe from "./components/AboutMe/AboutMe";
 import Footer from "./components/Footer/Footer";
 import Header from "./components/Header/Header";
+import Navigation from "./components/Header/Navigation/Navigation";
 import LoginModal from "./components/LoginModal/LoginModal";
 import Main from "./components/Main/Main";
 import MyRequests from "./components/MyRequests/MyRequests";
@@ -47,6 +49,7 @@ function App() {
     setCurrentUser(data.user);
     setIsLoggedIn(true);
   };
+
   const handleLogout = () => {
     localStorage.removeItem("jwt");
     setCurrentUser(null);
@@ -95,67 +98,111 @@ function App() {
       });
     }
   }, [location, navigate]);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      if (location.hash) {
+        const sectionId = location.hash.substring(1);
+        const section = document.getElementById(sectionId);
+        const navigation = document.querySelector(".navigation");
+
+        if (section) {
+          const navigationHeight =
+            navigation?.getBoundingClientRect().height || 0;
+
+          const sectionPosition =
+            section.getBoundingClientRect().top + window.scrollY;
+
+          window.scrollTo({
+            top: sectionPosition - navigationHeight,
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+              .matches
+              ? "instant"
+              : "smooth",
+          });
+        }
+      } else {
+        window.scrollTo({
+          top: 0,
+          behavior: "instant",
+        });
+      }
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [location.pathname, location.hash, location.key]);
+
   return (
     <CurrentUserContext.Provider value={currentUser}>
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <div className="page">
-              <Header
-                onLoginClick={handleLoginClick}
-                isLoggedIn={isLoggedIn}
-                onLogout={handleLogout}
-                onUserUpdate={handleUserUpdate}
-              />
-
-              <Main
-                isLoggedIn={isLoggedIn}
-                onLoginClick={handleLoginClick}
-                onSignupClick={handleSignupClick}
-              />
-
-              <LoginModal
-                isOpen={activeModal === "login"}
-                onClose={closeActiveModal}
-                onSignupClick={handleSignupClick}
-                onLoginSuccess={handleLoginSuccess}
-              />
-
-              <SignupModal
-                onClose={closeActiveModal}
-                isOpen={activeModal === "signup"}
-                onLoginClick={handleLoginClick}
-                onSignupSuccess={handleSignupSuccess}
-              />
-
-              <SignupSuccessModal
-                isOpen={activeModal === "signupSuccess"}
-                onClose={closeActiveModal}
-                onLoginClick={handleLoginClick}
-              />
-
-              <Footer />
-            </div>
-          }
+      <div className="page">
+        <Navigation
+          onLoginClick={handleLoginClick}
+          isLoggedIn={isLoggedIn}
+          onLogout={handleLogout}
+          onUserUpdate={handleUserUpdate}
         />
 
-        <Route path="/mig-welding" element={<MigWeldingPage />} />
-        <Route path="/tig-welding" element={<TigWeldingPage />} />
-        <Route path="/stick-welding" element={<StickWeldingPage />} />
-        <Route
-          path="/my-requests"
-          element={
-            <ProtectedRoute
-              isLoggedIn={isLoggedIn}
-              isAuthLoading={isAuthLoading}
-            >
-              <MyRequests />
-            </ProtectedRoute>
-          }
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <>
+                <Header />
+
+                <Main
+                  isLoggedIn={isLoggedIn}
+                  onLoginClick={handleLoginClick}
+                  onSignupClick={handleSignupClick}
+                />
+              </>
+            }
+          />
+
+          <Route path="/mig-welding" element={<MigWeldingPage />} />
+
+          <Route path="/tig-welding" element={<TigWeldingPage />} />
+
+          <Route path="/stick-welding" element={<StickWeldingPage />} />
+
+          <Route
+            path="/my-requests"
+            element={
+              <ProtectedRoute
+                isLoggedIn={isLoggedIn}
+                isAuthLoading={isAuthLoading}
+              >
+                <MyRequests />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route path="/terms" element={<TermsAndConditions />} />
+
+          <Route path="/about-me" element={<AboutMe />} />
+        </Routes>
+
+        <Footer />
+
+        <LoginModal
+          isOpen={activeModal === "login"}
+          onClose={closeActiveModal}
+          onSignupClick={handleSignupClick}
+          onLoginSuccess={handleLoginSuccess}
         />
-        <Route path="/terms" element={<TermsAndConditions />} />
-      </Routes>
+
+        <SignupModal
+          onClose={closeActiveModal}
+          isOpen={activeModal === "signup"}
+          onLoginClick={handleLoginClick}
+          onSignupSuccess={handleSignupSuccess}
+        />
+
+        <SignupSuccessModal
+          isOpen={activeModal === "signupSuccess"}
+          onClose={closeActiveModal}
+          onLoginClick={handleLoginClick}
+        />
+      </div>
     </CurrentUserContext.Provider>
   );
 }

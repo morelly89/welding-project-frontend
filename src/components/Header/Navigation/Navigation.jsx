@@ -1,7 +1,8 @@
 import { useContext, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { CurrentUserContext } from "../../../contexts/CurrentUserContext";
 import { updateCurrentUser, updateProfileImage } from "../../../utils/authApi";
+import WeldingAnimation from "../WeldingAnimation/WeldingAnimation";
 import "./Navigation.css";
 
 function Navigation({ onLoginClick, isLoggedIn, onLogout, onUserUpdate }) {
@@ -77,40 +78,57 @@ function Navigation({ onLoginClick, isLoggedIn, onLogout, onUserUpdate }) {
     setIsProfileMenuOpen(false);
   };
 
+  const handleMyRequests = () => {
+    setIsProfileMenuOpen(false);
+    navigate("/my-requests");
+  };
+
+  const handleLogoutClick = () => {
+    setIsProfileMenuOpen(false);
+    setIsEditing(false);
+    onLogout();
+  };
+
   return (
     <nav className="navigation">
+      <WeldingAnimation />
+
       <h1 className="navigation__title">
         Morelly<span>Welding</span>
       </h1>
 
       <div className="navigation__link-container">
-        <a className="navigation__link" href="#home">
+        <Link className="navigation__link" to="/">
           Home
-        </a>
+        </Link>
 
-        <a className="navigation__link" href="#topics">
+        <Link className="navigation__link" to="/#topics">
           Topics
-        </a>
+        </Link>
 
-        <a className="navigation__link" href="#projects">
+        <Link className="navigation__link" to="/#projects">
           Projects
-        </a>
+        </Link>
 
-        <a className="navigation__link" href="#about">
+        <Link className="navigation__link" to="/#about">
           About
-        </a>
+        </Link>
 
-        <a
+        <Link
           className="navigation__link"
-          href="#project-request"
+          to="/#project-request"
           onClick={handleRequestProject}
         >
           Request a Project
-        </a>
+        </Link>
 
-        <a className="navigation__link" href="#contact">
+        <Link className="navigation__link" to="/#contact">
           Contact
-        </a>
+        </Link>
+
+        <NavLink to="/about-me" className="navigation__link">
+          About Me
+        </NavLink>
       </div>
 
       {isLoggedIn && currentUser ? (
@@ -118,6 +136,8 @@ function Navigation({ onLoginClick, isLoggedIn, onLogout, onUserUpdate }) {
           <button
             className="navigation__profile-button"
             type="button"
+            aria-label="Open profile menu"
+            aria-expanded={isProfileMenuOpen}
             onClick={() => setIsProfileMenuOpen((prev) => !prev)}
           >
             {currentUser.profileImage ? (
@@ -138,6 +158,7 @@ function Navigation({ onLoginClick, isLoggedIn, onLogout, onUserUpdate }) {
                 onClick={handleCloseProfileMenu}
                 aria-hidden="true"
               />
+
               <div className="navigation__profile-menu">
                 <div className="navigation__profile-info">
                   <div>
@@ -210,14 +231,15 @@ function Navigation({ onLoginClick, isLoggedIn, onLogout, onUserUpdate }) {
                   <button
                     className="navigation__profile-menu-button"
                     type="button"
-                    onClick={() => navigate("/my-requests")}
+                    onClick={handleMyRequests}
                   >
                     My Requests
                   </button>
+
                   <button
                     className="navigation__profile-menu-button navigation__profile-menu-button_logout"
                     type="button"
-                    onClick={onLogout}
+                    onClick={handleLogoutClick}
                   >
                     Log Out
                   </button>

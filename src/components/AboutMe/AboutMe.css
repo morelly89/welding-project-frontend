@@ -1,0 +1,279 @@
+.about-me {
+  --accent: #f59e0b;
+  --background: #101418;
+  --surface: #1a2027;
+  --text: #d1d5db;
+  --heading: #f9fafb;
+
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 60px 40px;
+  background: var(--background);
+  color: var(--text);
+  border-radius: 16px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+/* =========================
+   Introduction
+========================= */
+
+.about-me__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 350px) minmax(0, 1fr);
+  align-items: center;
+  gap: 50px;
+  margin-bottom: 70px;
+  padding-bottom: 50px;
+  border-bottom: 1px solid #343b44;
+}
+
+.about-me__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #414954;
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.4),
+    5px 5px 0 var(--accent);
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.about-me__image:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    8px 8px 0 var(--accent);
+}
+
+.about-me__intro-content {
+  min-width: 0;
+  animation: about-me-fade-in 0.8s ease both;
+}
+
+.about-me__title {
+  margin: 0 0 16px;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.1;
+  color: var(--heading);
+}
+
+.about-me__title::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 5px;
+  margin-top: 20px;
+  background: linear-gradient(90deg, #f59e0b, #ea580c);
+  border-radius: 3px;
+}
+
+.about-me__subtitle {
+  margin: 25px 0;
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* =========================
+   Story Sections
+========================= */
+
+.about-me__section {
+  max-width: 850px;
+  margin: 0 auto 50px;
+  padding: 35px;
+  background: linear-gradient(135deg, #1a2027, #151a20);
+  border: 1px solid #2d3540;
+  border-radius: 10px;
+  transition: border-color 0.3s ease;
+}
+
+.about-me__section:hover {
+  border-color: #8b6425;
+}
+
+.about-me__heading {
+  position: relative;
+  margin: 0 0 25px;
+  padding-left: 18px;
+  color: var(--heading);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.about-me__heading::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+.about-me__paragraph {
+  margin: 0 0 20px;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.about-me__paragraph:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================
+   Quotes and Dialogue
+========================= */
+
+.about-me__quote {
+  position: relative;
+  margin: 30px 0;
+  padding: 25px 30px;
+  background: rgba(245, 158, 11, 0.06);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: #fbbf24;
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+/* =========================
+   Signature
+========================= */
+
+.about-me__signature {
+  margin: 35px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid #343b44;
+  color: var(--accent);
+  font-size: 1.3rem;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* =========================
+   Text Selection
+========================= */
+
+.about-me ::selection {
+  background: var(--accent);
+  color: #101418;
+}
+
+/* =========================
+   Animations
+========================= */
+
+@keyframes about-me-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   Tablet
+========================= */
+
+@media screen and (max-width: 900px) {
+  .about-me {
+    margin: 20px auto;
+    padding: 40px 25px;
+  }
+
+  .about-me__intro {
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .about-me__section {
+    padding: 25px;
+  }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media screen and (max-width: 650px) {
+  .about-me {
+    margin: 0;
+    padding: 30px 18px;
+    border-radius: 0;
+  }
+
+  .about-me__intro {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    margin-bottom: 40px;
+    padding-bottom: 35px;
+  }
+
+  .about-me__image {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .about-me__title {
+    font-size: 2.5rem;
+  }
+
+  .about-me__subtitle {
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+  }
+
+  .about-me__section {
+    padding: 22px 18px;
+    margin-bottom: 25px;
+  }
+
+  .about-me__paragraph {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .about-me__quote {
+    padding: 18px;
+    font-size: 1.05rem;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-me__intro-content {
+    animation: none;
+  }
+
+  .about-me__image,
+  .about-me__section {
+    transition: none;
+  }
+
+  .about-me__image:hover {
+    transform: none;
+  }
+}

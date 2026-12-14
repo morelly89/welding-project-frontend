@@ -1,0 +1,133 @@
+/* ========================================
+   WELDING ANIMATION CONTAINER
+======================================== */
+
+.welding-animation {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  opacity: 0.85;
+
+  background: radial-gradient(
+    ellipse at 70% 100%,
+    rgba(249, 115, 22, 0.12),
+    transparent 55%
+  );
+}
+
+/* ========================================
+   SVG WELDER
+======================================== */
+
+.welding-animation__scene {
+  position: absolute;
+  right: 5%;
+  bottom: -8px;
+
+  width: 420px;
+  height: 100%;
+
+  overflow: visible;
+}
+
+/* ========================================
+   WELDING ARC
+======================================== */
+
+.welding-animation__arc {
+  animation: welding-arc-glow 0.35s ease-in-out infinite alternate;
+}
+
+@keyframes welding-arc-glow {
+  from {
+    opacity: 0.75;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ========================================
+   MOLTEN SPATTER PARTICLES
+======================================== */
+
+.welding-animation__particle {
+  filter: drop-shadow(0 0 2px #f97316);
+
+  animation-name: welding-particle-flight;
+  animation-duration: var(--particle-duration);
+  animation-delay: var(--particle-delay);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* ========================================
+   PARTICLE MOVEMENT
+======================================== */
+
+@keyframes welding-particle-flight {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: translate(var(--particle-x), var(--particle-y));
+
+    opacity: 0;
+  }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media screen and (max-width: 900px) {
+  .welding-animation__scene {
+    right: 0;
+    width: 500px;
+  }
+
+  .welding-animation {
+    opacity: 0.65;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .welding-animation__scene {
+    right: -60px;
+    width: 420px;
+  }
+
+  .welding-animation {
+    opacity: 0.4;
+  }
+
+  .welding-animation__particle:nth-child(2n) {
+    display: none;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .welding-animation__arc,
+  .welding-animation__particle {
+    animation: none;
+  }
+
+  .welding-animation__particles {
+    display: none;
+  }
+}

@@ -1,7 +1,7 @@
 header {
   background: #111111;
   padding-bottom: 30px;
-  padding-top: 30px;
+  padding-top: 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
