@@ -14,6 +14,7 @@ import MyRequests from "./components/MyRequests/MyRequests";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 import SignupModal from "./components/SignupModal/SignupModal";
 import SignupSuccessModal from "./components/SignupSuccessModal/SignupSuccessModal";
+import ContactTipsPage from "./pages/WeldingTopicPages/ContactTipsPage/ContactTipsPage";
 import TermsAndConditions from "./pages/TermsAndConditions/TermsAndConditions";
 import MigWeldingPage from "./pages/WeldingTopicPages/MigWeldingPage/MigWeldingPage";
 import StickWeldingPage from "./pages/WeldingTopicPages/StickWeldingPage/StickWeldingPage";
@@ -163,6 +164,11 @@ function App() {
           <Route path="/tig-welding" element={<TigWeldingPage />} />
 
           <Route path="/stick-welding" element={<StickWeldingPage />} />
+
+          <Route
+            path="/articles/mig-contact-tips"
+            element={<ContactTipsPage />}
+          />
 
           <Route
             path="/my-requests"

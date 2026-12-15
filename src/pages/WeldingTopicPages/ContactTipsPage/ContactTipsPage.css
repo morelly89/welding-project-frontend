@@ -1,0 +1,178 @@
+.contact-tips {
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 50px 60px;
+  background-color: #ffffff;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+  font-family: Arial, sans-serif;
+  line-height: 1.85;
+}
+
+.contact-tips__header {
+  background: transparent;
+  height: auto;
+  min-height: 0;
+  width: 100%;
+  display: block;
+  position: static;
+  margin: 0 0 35px;
+  padding: 0 0 25px;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: none;
+}
+
+.contact-tips__category {
+  color: #c2410c;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+}
+
+.contact-tips__title {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 16px 0;
+  color: #0f172a;
+  letter-spacing: -1px;
+}
+
+.contact-tips__author {
+  font-size: 14px;
+  color: #64748b;
+  margin-top: 15px;
+}
+
+.contact-tips__section {
+  margin-bottom: 40px;
+}
+
+.contact-tips__section h2,
+.contact-tips__references h2 {
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #0f172a;
+  margin: 32px 0 18px;
+}
+
+.contact-tips__section p {
+  font-size: 17px;
+  line-height: 1.85;
+  margin: 0 0 20px;
+  color: #334155;
+}
+
+.contact-tips__section ul {
+  padding-left: 25px;
+  margin-bottom: 24px;
+}
+
+.contact-tips__section li {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.contact-tips__section li::marker {
+  color: #ea580c;
+}
+
+.contact-tips__quote {
+  background-color: #fff7ed;
+  color: #78350f;
+  border-left: 4px solid #ea580c;
+  padding: 24px 28px;
+  margin: 28px 0;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.8;
+  border-radius: 0 8px 8px 0;
+}
+
+.contact-tips__section strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.contact-tips__section .contact-tips__signature {
+  font-weight: 700;
+  color: #c2410c;
+  font-size: 20px;
+  padding-top: 15px;
+}
+
+.contact-tips__references {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 24px;
+  margin-top: 40px;
+}
+
+.contact-tips__references h2 {
+  margin-top: 0;
+  font-size: 22px;
+}
+
+.contact-tips__references ul {
+  padding-left: 20px;
+}
+
+.contact-tips__references li {
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.contact-tips__references a {
+  color: #c2410c;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+
+.contact-tips__references a:hover {
+  color: #9a3412;
+  text-decoration: underline;
+}
+
+@media screen and (max-width: 768px) {
+  .contact-tips {
+    margin: 20px auto;
+    padding: 30px 24px;
+  }
+
+  .contact-tips__title {
+    font-size: 32px;
+  }
+
+  .contact-tips__section h2 {
+    font-size: 24px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .contact-tips {
+    width: calc(100% - 20px);
+    padding: 24px 18px;
+  }
+
+  .contact-tips__title {
+    font-size: 28px;
+  }
+
+  .contact-tips__section p,
+  .contact-tips__section li {
+    font-size: 16px;
+  }
+
+  .contact-tips__quote {
+    padding: 16px 20px;
+    font-size: 16px;
+  }
+}

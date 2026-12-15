@@ -1,3 +1,4 @@
+import contactTipImage from "../../assets/contact-tips.jpg";
 import migImage from "../../assets/mig-welding.png";
 import stickImage from "../../assets/stick-welding.png";
 import tigImage from "../../assets/tig-welding.png";
@@ -22,6 +23,13 @@ const weldingTopics = [
     description: "Strong welds for thicker steel and outdoor work.",
     image: stickImage,
     path: "/stick-welding",
+  },
+  {
+    title: "MIG Contact Tips",
+    description:
+      "Understanding contact tip wear, current transfer, and common welding myths.",
+    image: contactTipImage,
+    path: "/articles/mig-contact-tips",
   },
 ];
 
